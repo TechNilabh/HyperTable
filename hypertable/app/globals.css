@@ -1,0 +1,160 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Share+Tech+Mono&display=swap');
+@import "tailwindcss";
+
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #0a0e27;
+  color: #00d9ff;
+  font-family: 'Orbitron', sans-serif;
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1a1f3a;
+  border-left: 1px solid #00d9ff;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #00d9ff;
+  box-shadow: 0 0 10px #00d9ff;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #00ffff;
+  box-shadow: 0 0 15px #00ffff;
+}
+
+/* Glow text effect */
+.glow-text {
+  text-shadow: 
+    0 0 10px #00d9ff,
+    0 0 20px #00d9ff,
+    0 0 30px #00d9ff,
+    0 0 40px #00d9ff;
+}
+
+.glow-text-orange {
+  text-shadow: 
+    0 0 10px #ff6b00,
+    0 0 20px #ff6b00,
+    0 0 30px #ff6b00;
+}
+
+/* Neon border */
+.neon-border {
+  border: 2px solid #00d9ff;
+  box-shadow: 
+    0 0 5px #00d9ff,
+    0 0 10px #00d9ff,
+    inset 0 0 5px #00d9ff,
+    inset 0 0 10px #00d9ff;
+}
+
+.neon-border-orange {
+  border: 2px solid #ff6b00;
+  box-shadow: 
+    0 0 5px #ff6b00,
+    0 0 10px #ff6b00,
+    inset 0 0 5px #ff6b00,
+    inset 0 0 10px #ff6b00;
+}
+
+.grid-background {
+  background-image: 
+    linear-gradient(rgba(0, 217, 255, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 217, 255, 0.1) 1px, transparent 1px);
+  background-size: 50px 50px;
+  animation: grid-move 20s linear infinite;
+}
+
+
+.scan-line {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(
+    transparent,
+    #00d9ff 50%,
+    transparent
+  );
+  box-shadow: 0 0 10px #00d9ff;
+  animation: scan-line 8s linear infinite;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+.tron-button {
+  position: relative;
+  padding: 12px 24px;
+  background: transparent;
+  border: 2px solid #00d9ff;
+  color: #00d9ff;
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.tron-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(0, 217, 255, 0.3), transparent);
+  transition: left 0.5s ease;
+}
+
+.tron-button:hover::before {
+  left: 100%;
+}
+
+.tron-button:hover {
+  box-shadow: 
+    0 0 10px #00d9ff,
+    0 0 20px #00d9ff,
+    inset 0 0 10px rgba(0, 217, 255, 0.2);
+  transform: translateY(-2px);
+}
+
+
+.tron-spinner {
+  border: 3px solid rgba(0, 217, 255, 0.1);
+  border-top: 3px solid #00d9ff;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes glitch {
+  0% { transform: translate(0) }
+  20% { transform: translate(-2px, 2px) }
+  40% { transform: translate(-2px, -2px) }
+  60% { transform: translate(2px, 2px) }
+  80% { transform: translate(2px, -2px) }
+  100% { transform: translate(0) }
+}
+
+.glitch {
+  animation: glitch 0.3s infinite;
+}
